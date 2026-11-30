@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="接通古墓里的壁画，找出打开石门的方法。">
+  <title>the mural</title>
+  <!-- STYLES -->
+</head>
+<body>
+  <canvas id="view" aria-label="古墓的第一人称视角" tabindex="-1"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div id="hud" hidden>
+    <div class="objective">
+      <span class="wordmark">the mural</span>
+      <p id="objective" aria-live="polite">接通壁画</p>
+    </div>
+    <div id="reticle" class="reticle" aria-hidden="true"></div>
+    <div class="feedback">
+      <p id="message" role="status" hidden></p>
+      <p id="interaction" hidden><kbd>E</kbd><span id="interaction-text"></span></p>
+    </div>
+    <p id="controls" class="controls">WASD 移动 <span>·</span> 鼠标转向 <span>·</span> Esc 暂停</p>
+  </div>
+
+  <section id="overlay" class="overlay" aria-labelledby="panel-title">
+    <div class="panel">
+      <div class="rule" aria-hidden="true"></div>
+      <h1 id="panel-title" class="title">the mural</h1>
+      <p id="panel-description">古墓的石门锁住了。<br>壁画里藏着出去的方法。</p>
+      <button id="panel-action" type="button">进入墓室 <span aria-hidden="true">→</span></button>
+      <p id="panel-controls" class="panel-controls"><kbd>W A S D</kbd> 移动 <span>·</span> 鼠标转向 <span>·</span> <kbd>E</kbd> 互动</p>
+    </div>
+  </section>
+  <noscript>请启用 JavaScript 后打开游戏。</noscript>
+  <!-- GAME -->
+</body>
+</html>
