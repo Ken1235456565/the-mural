@@ -310,5 +310,27 @@ function startGame() {
 
   resize();
   reset();
+  // Opt-in, observation-only diagnostics for replaying the shipped HTML with
+  // real browser input. Returned values are copies; no gameplay controls leak.
+  if (window.location.hash === '#verify') {
+    Object.defineProperty(window, '__muralSnapshot', {
+      value: () => ({
+        phase, playTime,
+        puzzle: structuredClone(puzzle.state),
+        camera: { x: camera.position.x, y: camera.position.y, z: camera.position.z, yaw, pitch },
+        pointerLocked: document.pointerLockElement === canvas,
+        tomb: tomb.snapshot(),
+        targets: tomb.targets.map((target) => {
+          const projected = target.position.clone().project(camera);
+          return {
+            ...target.userData.action,
+            position: target.position.toArray(),
+            screen: { x: (projected.x + 1) * window.innerWidth / 2, y: (1 - projected.y) * window.innerHeight / 2 },
+            distance: camera.position.distanceTo(target.position),
+          };
+        }),
+      }),
+    });
+  }
   requestAnimationFrame(frame);
 }

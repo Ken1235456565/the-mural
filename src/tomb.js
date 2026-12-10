@@ -174,6 +174,18 @@ export function createTomb(scene) {
 
   return {
     targets,
+    snapshot() {
+      return {
+        doorLift, inputCount, wrongTime,
+        revealActive: Boolean(revealPath),
+        pulseVisible: pulse.visible,
+        tileAngles: tiles.map((tile) => tile.angle),
+        tileRotations: tiles.map((tile) => tile.mesh.rotation.z),
+        tileLit: tiles.map((tile) => tile.mesh.material.map === tile.lit),
+        plaqueLit: plaques.map((plaque) => plaque.mesh.material.map === plaque.lit),
+        indicators: indicators.map((material) => material.color.getHexString()),
+      };
+    },
     highlight(target, reachable) {
       selection.visible = Boolean(target);
       if (!target) return;

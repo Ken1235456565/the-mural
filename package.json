@@ -4,12 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test tests/puzzle.test.js tests/build.test.js",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "three": "0.180.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "esbuild": "0.25.12"
   }
 }
